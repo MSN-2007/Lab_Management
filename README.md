@@ -10,6 +10,17 @@ A full-lifecycle laboratory management system designed for university and resear
 
 ---
 
+### Available Branches
+| Branch | Purpose |
+|---|---|
+| **`main`** (this branch) | Open-source multi-role edition (Admin, Lab Technician, Faculty, Student) |
+| **`homelab`** | Auth-free, single-role (`Admin`-only) Home Lab Edition |
+| **`PBL`** | Original academic submission archive |
+
+> 📚 **Docs**: See [`agent.md`](agent.md) and [`AGENTS.md`](AGENTS.md) for AI/contributor guidelines, [`log.md`](log.md) for change history, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution steps.
+
+---
+
 ## ⚡ Core Features
 
 - **Machinery Lifecycle & Timeline**: Real-time status (`Available`, `In Use`, `Maintenance`, `Decommissioned`) with chronological audit history of bookings, breakdowns, and servicing.
@@ -90,8 +101,8 @@ RoboLab is fully cross-platform compatible and runs cleanly on **Ubuntu / Debian
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/MSN-2007/Lab_Management-.git
-cd Lab_Management-
+git clone https://github.com/MSN-2007/Lab_Management.git
+cd Lab_Management
 ```
 
 ### 2. Environment Setup
@@ -132,11 +143,16 @@ Visit **`http://127.0.0.1:5000`** in your browser.
 ## 📁 Project Structure
 
 ```
-Lab_Management-/
+Lab_Management/
 ├── app.py              # Cross-platform Flask app routes, views & authorization
 ├── db.py               # Database connector & execution layer (MySQL + SQLite)
 ├── config.py           # Cross-platform configuration & environment parser
 ├── requirements.txt    # Application dependencies
+├── agent.md            # Detailed AI agent & architecture guide
+├── AGENTS.md           # Concise agent entrypoint & rules
+├── log.md              # Change log for the main branch
+├── CONTRIBUTING.md     # Contribution guidelines
+├── CODE_OF_CONDUCT.md  # Community Code of Conduct
 ├── mermaid-diagram.png # High-resolution ER diagram
 ├── database/
 │   ├── schema.sql      # DDL table creation, views & trigger definitions
