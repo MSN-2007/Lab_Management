@@ -55,14 +55,9 @@
 
                 <div class="grid-2">
                     <div class="form-group">
-                        <label class="form-label">Account Role *</label>
-                        <select name="role_id" required class="form-select">
-                            {% for r in roles %}
-                            <option value="{{ r.role_id }}" {% if r.role_name == 'Student' %}selected{% endif %}>
-                                {{ r.role_name }} ({{ r.description }})
-                            </option>
-                            {% endfor %}
-                        </select>
+                        <label class="form-label">Account Role</label>
+                        <input type="hidden" name="role_id" value="1">
+                        <input type="text" class="form-control" value="Admin (Full Access)" disabled>
                     </div>
 
                     <div class="form-group">

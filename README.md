@@ -22,16 +22,15 @@ A full-lifecycle laboratory management system designed for university and resear
 
 ---
 
-## 👥 Role-Based Access Control (RBAC)
+## 👤 Single-Role Access (Home Lab Edition)
+
+This `homelab` branch is tailored for personal home labs and small makerspaces. **Only the `Admin` role exists** — every user has full control over equipment, components, bookings, maintenance, calibrations, procurement, reports, and accounts without role restrictions.
 
 | Role | Portal View | Primary Capabilities |
 |---|---|---|
-| **Admin** | Global Lab Dashboard | Complete authority: User account management (`/users`), procurement approval, reports, and demo data reset. |
-| **Lab Technician** | Staff Lab Operations | Daily operations: Manual component issuance, return verification, slot approval, breakdown & calibration logs. |
-| **Faculty** | Faculty Portal | Personal dashboard: View borrowed items, priority slot booking, supervised project teams, and component request tray. |
-| **Student** | Student Portal | Personal workspace: View borrowed components & return due dates, slot reservations, and project team allocations. |
+| **Admin** | Global Lab Dashboard | Complete authority: Equipment, components, bookings, allocations, returns, maintenance, calibrations, procurement, reports, and account management (`/users`). |
 
-*Quick login buttons for each persona are available directly on the login screen (`/login`).*
+*1-click Home Lab Admin login is available directly on the login screen (`/login`).*
 
 ---
 

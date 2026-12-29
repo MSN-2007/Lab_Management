@@ -118,7 +118,7 @@ def register():
     if request.method == 'POST':
         full_name = request.form.get('full_name', '').strip()
         email = request.form.get('email', '').strip().lower()
-        role_id = int(request.form.get('role_id', 4))
+        role_id = 1  # Home Lab Edition: Admin only
         roll_number = request.form.get('roll_number', '').strip() or None
         department = request.form.get('department', 'Robotics & Automation').strip()
         phone = request.form.get('phone', '').strip()
@@ -278,7 +278,7 @@ def users_add():
 
     full_name = request.form.get('full_name', '').strip()
     email = request.form.get('email', '').strip().lower()
-    role_id = int(request.form.get('role_id', 4))
+    role_id = 1  # Home Lab Edition: Admin only
     roll_number = request.form.get('roll_number', '').strip() or None
     department = request.form.get('department', 'Robotics & Automation').strip()
     phone = request.form.get('phone', '').strip()
@@ -308,7 +308,7 @@ def users_edit(user_id):
 
     full_name = request.form.get('full_name', '').strip()
     email = request.form.get('email', '').strip().lower()
-    role_id = int(request.form.get('role_id', 4))
+    role_id = 1  # Home Lab Edition: Admin only
     roll_number = request.form.get('roll_number', '').strip() or None
     department = request.form.get('department', '').strip()
     phone = request.form.get('phone', '').strip()

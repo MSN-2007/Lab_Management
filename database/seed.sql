@@ -8,21 +8,18 @@ USE robotics_lab;
 
 -- 1. Insert Roles
 INSERT INTO ROLES (role_id, role_name, description) VALUES
-(1, 'Admin', 'System Administrator with full lab oversight'),
-(2, 'Lab Technician', 'Manages physical equipment, issues/returns, and maintenance'),
-(3, 'Faculty', 'Academic guides, approves student bookings and evaluates projects'),
-(4, 'Student', 'Lab member requesting components and equipment for projects');
+(1, 'Admin', 'Home Lab Administrator with full control');
 
 -- 2. Insert Users
 INSERT INTO USERS (user_id, role_id, full_name, email, roll_number, phone, department) VALUES
 (1, 1, 'Dr. Rajesh Sharma', 'admin.rajesh@robolab.edu', 'STAFF001', '+91 9876543210', 'Robotics & Automation'),
-(2, 2, 'Vikram Verma', 'tech.vikram@robolab.edu', 'TECH002', '+91 9876543211', 'Robotics & Automation'),
-(3, 3, 'Dr. Ananya Iyer', 'faculty.ananya@robolab.edu', 'FAC003', '+91 9876543212', 'Electronics & Mechatronics'),
-(4, 3, 'Prof. Arvind Menon', 'faculty.arvind@robolab.edu', 'FAC004', '+91 9876543213', 'Computer Science & AI'),
-(5, 4, 'Aarav Mehta', 'aarav.m@student.robolab.edu', 'RA21110030101', '+91 9876543220', 'Robotics Engineering'),
-(6, 4, 'Pooja Nair', 'pooja.n@student.robolab.edu', 'RA21110030102', '+91 9876543221', 'Robotics Engineering'),
-(7, 4, 'Rahul Sundaram', 'rahul.s@student.robolab.edu', 'RA21110030103', '+91 9876543222', 'Mechatronics'),
-(8, 4, 'Sneha Patel', 'sneha.p@student.robolab.edu', 'RA21110030104', '+91 9876543223', 'AI & Data Science');
+(2, 1, 'Vikram Verma', 'tech.vikram@robolab.edu', 'TECH002', '+91 9876543211', 'Robotics & Automation'),
+(3, 1, 'Dr. Ananya Iyer', 'faculty.ananya@robolab.edu', 'FAC003', '+91 9876543212', 'Electronics & Mechatronics'),
+(4, 1, 'Prof. Arvind Menon', 'faculty.arvind@robolab.edu', 'FAC004', '+91 9876543213', 'Computer Science & AI'),
+(5, 1, 'Aarav Mehta', 'aarav.m@student.robolab.edu', 'RA21110030101', '+91 9876543220', 'Robotics Engineering'),
+(6, 1, 'Pooja Nair', 'pooja.n@student.robolab.edu', 'RA21110030102', '+91 9876543221', 'Robotics Engineering'),
+(7, 1, 'Rahul Sundaram', 'rahul.s@student.robolab.edu', 'RA21110030103', '+91 9876543222', 'Mechatronics'),
+(8, 1, 'Sneha Patel', 'sneha.p@student.robolab.edu', 'RA21110030104', '+91 9876543223', 'AI & Data Science');
 
 -- 3. Insert Laboratories
 INSERT INTO LABORATORIES (lab_id, lab_name, location_code, incharge_id, contact_number) VALUES
