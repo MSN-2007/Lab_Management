@@ -8,21 +8,28 @@ app = Flask(__name__)
 app.config.from_object(Config)
 
 def get_current_user():
-    """Returns the currently logged-in user record or default user."""
+    """Returns the Home Lab Admin user record (no auth mode)."""
     user_id = session.get('user_id')
-    if not user_id:
-        return None
-    user = query_db("""
+    if user_id:
+        user = query_db("""
+            SELECT u.*, r.role_name
+            FROM USERS u
+            JOIN ROLES r ON u.role_id = r.role_id
+            WHERE u.user_id = %s
+        """, [user_id], one=True)
+        if user:
+            return user
+    return query_db("""
         SELECT u.*, r.role_name
         FROM USERS u
         JOIN ROLES r ON u.role_id = r.role_id
-        WHERE u.user_id = %s
-    """, [user_id], one=True)
-    return user
+        ORDER BY u.user_id ASC
+        LIMIT 1
+    """, one=True)
 
 @app.context_processor
 def inject_global_metrics():
-    """Injects system status, user role, and notification counters across all templates."""
+    """Injects system status, Admin profile, and notification counters across all templates."""
     try:
         user = get_current_user()
         unread_notifs = query_db("SELECT COUNT(*) AS cnt FROM NOTIFICATIONS WHERE is_read = 0", one=True)
@@ -30,19 +37,9 @@ def inject_global_metrics():
         low_stock_count = query_db("SELECT COUNT(*) AS cnt FROM COMPONENTS WHERE available_quantity <= minimum_stock", one=True)
         engine_mode = "SQLite (Local Auto-Sync)" if is_using_sqlite() else "MySQL (Production)"
         demo_active = is_demo_loaded()
-        
-        # Fetch list of quick-switch users for the topbar
-        all_demo_users = query_db("""
-            SELECT u.user_id, u.full_name, u.email, u.roll_number, r.role_name
-            FROM USERS u
-            JOIN ROLES r ON u.role_id = r.role_id
-            ORDER BY u.user_id ASC
-            LIMIT 10
-        """)
-        
+
         return {
             'current_user': user,
-            'demo_users': all_demo_users or [],
             'unread_notifications_count': unread_notifs['cnt'] if unread_notifs else 0,
             'pending_bookings_count': pending_bookings['cnt'] if pending_bookings else 0,
             'low_stock_alerts_count': low_stock_count['cnt'] if low_stock_count else 0,
@@ -52,7 +49,6 @@ def inject_global_metrics():
     except Exception:
         return {
             'current_user': None,
-            'demo_users': [],
             'unread_notifications_count': 0,
             'pending_bookings_count': 0,
             'low_stock_alerts_count': 0,
@@ -61,15 +57,15 @@ def inject_global_metrics():
         }
 
 def login_required(f):
+    """Home Lab Edition: no auth gate — always runs as the Admin user."""
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session:
-            # Auto-fallback to first available user
-            first_user = query_db("SELECT u.user_id, r.role_name, u.full_name FROM USERS u JOIN ROLES r ON u.role_id = r.role_id ORDER BY u.user_id ASC LIMIT 1", one=True)
-            if first_user:
-                session['user_id'] = first_user['user_id']
-                session['role_name'] = first_user['role_name']
-                session['full_name'] = first_user['full_name']
+            admin = get_current_user()
+            if admin:
+                session['user_id'] = admin['user_id']
+                session['role_name'] = 'Admin'
+                session['full_name'] = admin['full_name']
             else:
                 session['user_id'] = 1
                 session['role_name'] = 'Admin'
@@ -77,115 +73,8 @@ def login_required(f):
     return decorated_function
 
 # ------------------------------------------------------------------------------
-# AUTHENTICATION, REGISTRATION & DEMO CONTROL
+# DEMO DATA CONTROL (No-Auth Home Lab Edition)
 # ------------------------------------------------------------------------------
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        email = request.form.get('email', '').strip().lower()
-        
-        user = query_db("""
-            SELECT u.*, r.role_name
-            FROM USERS u
-            JOIN ROLES r ON u.role_id = r.role_id
-            WHERE LOWER(u.email) = %s OR LOWER(u.roll_number) = %s
-        """, [email, email], one=True)
-        
-        if user:
-            session['user_id'] = user['user_id']
-            session['full_name'] = user['full_name']
-            session['role_name'] = user['role_name']
-            session['role_id'] = user['role_id']
-            flash(f"Welcome back, {user['full_name']} ({user['role_name']})!", 'success')
-            return redirect(url_for('dashboard'))
-        else:
-            flash("Invalid email or roll/staff number. If this is a new profile, please Register first or click 'Run Live Demo Showcase'.", 'danger')
-
-    # Demo personas for quick 1-click login
-    demo_roles = query_db("""
-        SELECT u.user_id, u.full_name, u.email, u.roll_number, u.department, r.role_name, r.description
-        FROM USERS u
-        JOIN ROLES r ON u.role_id = r.role_id
-        WHERE u.user_id IN (1, 2, 3, 5)
-        ORDER BY u.user_id ASC
-    """)
-    demo_active = is_demo_loaded()
-    return render_template('login.html', demo_roles=demo_roles or [], is_demo_mode=demo_active)
-
-@app.route('/register', methods=['GET', 'POST'])
-def register():
-    roles = query_db("SELECT * FROM ROLES ORDER BY role_id ASC") or []
-    if request.method == 'POST':
-        full_name = request.form.get('full_name', '').strip()
-        email = request.form.get('email', '').strip().lower()
-        role_id = 1  # Home Lab Edition: Admin only
-        roll_number = request.form.get('roll_number', '').strip() or None
-        department = request.form.get('department', 'Robotics & Automation').strip()
-        phone = request.form.get('phone', '').strip()
-        password = request.form.get('password', 'default123').strip()
-        
-        if not full_name or not email:
-            flash("Full name and email address are required.", "danger")
-            return render_template('register.html', roles=roles)
-            
-        existing = query_db("SELECT * FROM USERS WHERE LOWER(email) = %s OR (roll_number IS NOT NULL AND roll_number = %s)", [email, roll_number], one=True)
-        if existing:
-            flash("An account with this email address or roll/staff ID already exists. Please log in.", "warning")
-            return redirect(url_for('login'))
-            
-        try:
-            new_user_id = execute_db("""
-                INSERT INTO USERS (role_id, full_name, email, password_hash, roll_number, phone, department)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
-            """, [role_id, full_name, email, password, roll_number, phone, department])
-            
-            user = query_db("""
-                SELECT u.*, r.role_name
-                FROM USERS u
-                JOIN ROLES r ON u.role_id = r.role_id
-                WHERE u.user_id = %s
-            """, [new_user_id], one=True)
-            
-            session['user_id'] = user['user_id']
-            session['full_name'] = user['full_name']
-            session['role_name'] = user['role_name']
-            session['role_id'] = user['role_id']
-            
-            flash(f"Profile created successfully! Welcome to RoboLab, {user['full_name']} ({user['role_name']}).", "success")
-            return redirect(url_for('dashboard'))
-        except Exception as e:
-            flash(f"Error registering account: {str(e)}", "danger")
-            return render_template('register.html', roles=roles)
-            
-    return render_template('register.html', roles=roles)
-
-@app.route('/launch-demo')
-def launch_demo():
-    if not is_demo_loaded():
-        load_demo_showcase_data()
-    user = query_db("SELECT u.*, r.role_name FROM USERS u JOIN ROLES r ON u.role_id = r.role_id WHERE u.user_id = 1", one=True)
-    if user:
-        session['user_id'] = user['user_id']
-        session['full_name'] = user['full_name']
-        session['role_name'] = user['role_name']
-        session['role_id'] = user['role_id']
-        flash(f"✨ Launched Live Demo Showcase as {user['full_name']} ({user['role_name']}) with preloaded robotics equipment, components, and bookings!", "success")
-    return redirect(url_for('dashboard'))
-
-@app.route('/demo-login/<int:user_id>')
-def demo_login(user_id):
-    if not is_demo_loaded():
-        load_demo_showcase_data()
-    user = query_db("SELECT u.*, r.role_name FROM USERS u JOIN ROLES r ON u.role_id = r.role_id WHERE u.user_id = %s", [user_id], one=True)
-    if user:
-        session['user_id'] = user['user_id']
-        session['full_name'] = user['full_name']
-        session['role_name'] = user['role_name']
-        session['role_id'] = user['role_id']
-        flash(f"✨ Switched active persona to: {user['full_name']} ({user['role_name']})", "success")
-        return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
-
 @app.route('/database/load-demo', methods=['GET', 'POST'])
 def db_load_demo():
     load_demo_showcase_data()
@@ -206,28 +95,6 @@ def db_reset_clean():
         session['role_name'] = user['role_name']
         session['full_name'] = user['full_name']
     flash("🧹 Database reset to Clean Slate. All sample equipment, components, and bookings cleared. Ready for your own custom laboratories and profiles!", "info")
-    return redirect(request.referrer or url_for('dashboard'))
-
-@app.route('/logout')
-def logout():
-    session.clear()
-    flash("You have been logged out successfully.", 'info')
-    return redirect(url_for('login'))
-
-@app.route('/switch-role/<int:user_id>')
-def switch_role(user_id):
-    user = query_db("""
-        SELECT u.*, r.role_name
-        FROM USERS u
-        JOIN ROLES r ON u.role_id = r.role_id
-        WHERE u.user_id = %s
-    """, [user_id], one=True)
-    if user:
-        session['user_id'] = user['user_id']
-        session['full_name'] = user['full_name']
-        session['role_name'] = user['role_name']
-        session['role_id'] = user['role_id']
-        flash(f"Switched active persona to: {user['full_name']} ({user['role_name']})", 'success')
     return redirect(request.referrer or url_for('dashboard'))
 
 # ------------------------------------------------------------------------------
@@ -351,7 +218,7 @@ def users_delete(user_id):
 def profile():
     user = get_current_user()
     if not user:
-        return redirect(url_for('login'))
+        return redirect(url_for('dashboard'))
         
     if request.method == 'POST':
         full_name = request.form.get('full_name', user['full_name']).strip()

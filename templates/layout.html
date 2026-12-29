@@ -141,14 +141,10 @@
                     </div>
                 </div>
 
-                <div class="engine-tag" style="margin-bottom: 8px;">
+                <div class="engine-tag">
                     <div class="status-dot"></div>
                     <span>{{ database_engine }}</span>
                 </div>
-                <a href="{{ url_for('logout') }}" style="display: flex; align-items: center; gap: 6px; color: var(--accent-rose); text-decoration: none; font-size: 12px; font-weight: 500;">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Log Out</span>
-                </a>
             </div>
         </aside>
 
@@ -159,20 +155,6 @@
                     <h1>{% block page_title %}Robotics Laboratory Management System{% endblock %}</h1>
                 </div>
                 <div class="topbar-actions">
-                    <!-- Quick Role Switcher Dropdown -->
-                    {% if demo_users %}
-                    <div class="persona-switcher">
-                        <span>Active Persona:</span>
-                        <select onchange="window.location.href='/switch-role/' + this.value">
-                            {% for u in demo_users %}
-                            <option value="{{ u.user_id }}" {% if current_user and current_user.user_id == u.user_id %}selected{% endif %}>
-                                {{ u.role_name }}: {{ u.full_name }}
-                            </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    {% endif %}
-
                     {% if not is_demo_mode %}
                     <a href="{{ url_for('db_load_demo') }}" class="btn btn-primary btn-sm" title="Load sample fake data for testing">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>

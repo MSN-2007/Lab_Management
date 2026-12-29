@@ -22,15 +22,15 @@ A full-lifecycle laboratory management system designed for university and resear
 
 ---
 
-## 👤 Single-Role Access (Home Lab Edition)
+## 👤 Auth-Free, Single-Role Access (Home Lab Edition)
 
-This `homelab` branch is tailored for personal home labs and small makerspaces. **Only the `Admin` role exists** — every user has full control over equipment, components, bookings, maintenance, calibrations, procurement, reports, and accounts without role restrictions.
+This `homelab` branch is built for personal home labs and small makerspaces running on a local machine or trusted LAN. **There is no login/register/logout page** and **only the `Admin` role exists** — launching the app drops you straight into the dashboard with full control over everything.
 
 | Role | Portal View | Primary Capabilities |
 |---|---|---|
 | **Admin** | Global Lab Dashboard | Complete authority: Equipment, components, bookings, allocations, returns, maintenance, calibrations, procurement, reports, and account management (`/users`). |
 
-*1-click Home Lab Admin login is available directly on the login screen (`/login`).*
+> 📚 **Branch Docs**: See [`agent.md`](agent.md) for AI/contributor guidelines and [`log.md`](log.md) for the change history.
 
 ---
 
@@ -132,18 +132,20 @@ Visit **`http://127.0.0.1:5000`** in your browser.
 
 ```
 Lab_Management-/
-├── app.py              # Cross-platform Flask app routes, views & authorization
+├── app.py              # Cross-platform Flask app routes & views (auth-free, Admin-only)
 ├── db.py               # Database connector & execution layer (MySQL + SQLite)
 ├── config.py           # Cross-platform configuration & environment parser
 ├── requirements.txt    # Application dependencies
+├── agent.md            # AI agent & contributor guide for the homelab branch
+├── log.md              # Change log for the homelab branch
 ├── mermaid-diagram.png # High-resolution ER diagram
 ├── database/
 │   ├── schema.sql      # DDL table creation, views & trigger definitions
-│   ├── seed.sql        # Realistic demonstration dataset
+│   ├── seed.sql        # Home Lab seed dataset (Admin-only)
 │   ├── queries.sql     # Pre-written analytics & reporting queries
 │   └── robolab.db      # Pre-seeded SQLite database
 ├── static/             # Dark theme stylesheets, offline FontAwesome, scripts
-└── templates/          # Jinja2 templates (dashboard, bookings, cart, inventory)
+└── templates/          # Jinja2 templates (no login/register pages)
 ```
 
 ---
