@@ -30,7 +30,14 @@ This `homelab` branch is built for personal home labs and small makerspaces runn
 |---|---|---|
 | **Admin** | Global Lab Dashboard | Complete authority: Equipment, components, bookings, allocations, returns, maintenance, calibrations, procurement, reports, and account management (`/users`). |
 
-> 📚 **Branch Docs**: See [`agent.md`](agent.md) for AI/contributor guidelines and [`log.md`](log.md) for the change history.
+> 📚 **Branch Docs**: See [`agent.md`](agent.md) and [`AGENTS.md`](AGENTS.md) for AI/contributor guidelines, [`log.md`](log.md) for change history, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution steps.
+
+### Available Branches
+| Branch | Purpose |
+|---|---|
+| **`homelab`** (this branch) | Auth-free, single-role (`Admin`-only) Home Lab Edition |
+| **`main`** | Open-source multi-role edition (Admin, Lab Technician, Faculty, Student) |
+| **`PBL`** | Original academic submission archive |
 
 ---
 
@@ -89,8 +96,8 @@ RoboLab is fully cross-platform compatible and runs cleanly on **Ubuntu / Debian
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/MSN-2007/Lab_Management-.git
-cd Lab_Management-
+git clone -b homelab https://github.com/MSN-2007/Lab_Management.git
+cd Lab_Management
 ```
 
 ### 2. Environment Setup
@@ -131,13 +138,16 @@ Visit **`http://127.0.0.1:5000`** in your browser.
 ## 📁 Project Structure
 
 ```
-Lab_Management-/
+Lab_Management/
 ├── app.py              # Cross-platform Flask app routes & views (auth-free, Admin-only)
 ├── db.py               # Database connector & execution layer (MySQL + SQLite)
 ├── config.py           # Cross-platform configuration & environment parser
 ├── requirements.txt    # Application dependencies
-├── agent.md            # AI agent & contributor guide for the homelab branch
+├── agent.md            # Detailed AI agent & architecture guide
+├── AGENTS.md           # Concise agent entrypoint & rules
 ├── log.md              # Change log for the homelab branch
+├── CONTRIBUTING.md     # Contribution guidelines
+├── CODE_OF_CONDUCT.md  # Community Code of Conduct
 ├── mermaid-diagram.png # High-resolution ER diagram
 ├── database/
 │   ├── schema.sql      # DDL table creation, views & trigger definitions

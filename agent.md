@@ -1,6 +1,6 @@
 # Agent Guide — RoboLab (Home Lab Edition)
 
-This document describes the architecture, conventions, and guardrails for AI coding agents and contributors working on the **`homelab`** branch of **RoboLab**.
+This document describes the architecture, conventions, and guardrails for AI coding agents and contributors working on the **`homelab`** branch of **RoboLab**. See also [`AGENTS.md`](AGENTS.md) for the concise agent entrypoint and [`log.md`](log.md) for the change history.
 
 ## Branch Purpose
 - **`homelab`**: Single-user / trusted-LAN **Home Lab Edition** with **no authentication pages** (`/login`, `/register`, `/logout`, `/switch-role`, `/demo-login` are removed) and **only the `Admin` role** (`role_id = 1`).
@@ -27,6 +27,7 @@ This document describes the architecture, conventions, and guardrails for AI cod
 3. **Parameterized SQL Only**: Always use `%s` placeholders via `query_db` / `execute_db` (the DB layer handles SQLite `?` translation).
 4. **Cross-Platform & Dual-DB Compatibility**: Keep changes compatible with both SQLite and MySQL, and Windows/Linux/macOS.
 5. **Log Changes**: Record meaningful changes in [`log.md`](log.md) with the date, branch, and summary.
+6. **Keep Repo URLs Current**: Use `https://github.com/MSN-2007/Lab_Management.git` in documentation links.
 
 ## Quick Verification
 ```bash

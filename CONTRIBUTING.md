@@ -9,8 +9,8 @@ Thank you for your interest in contributing to **RoboLab**! We welcome contribut
 1. **Fork the repository** on GitHub.
 2. **Clone your fork locally**:
    ```bash
-   git clone https://github.com/MSN-2007/Lab_Management-.git
-   cd Lab_Management-
+   git clone https://github.com/MSN-2007/Lab_Management.git
+   cd Lab_Management
    ```
 3. **Create and activate a virtual environment**:
    ```bash
@@ -60,12 +60,15 @@ Thank you for your interest in contributing to **RoboLab**! We welcome contribut
   ```bash
   git push origin feature/your-feature-name
   ```
-- Open a Pull Request against the `master` or `main` branch with a clear summary of your changes and test results.
+- Open a Pull Request against **`main`** (multi-role edition) or **`homelab`** (auth-free Admin-only edition) with a clear summary of your changes and test results.
+- Please review [`agent.md`](agent.md), [`AGENTS.md`](AGENTS.md), and [`log.md`](log.md) before opening a PR.
 
 ---
 
 ## 🐛 Reporting Bugs & Requesting Features
-If you discover a bug or have an idea for a feature, please open an Issue on GitHub with:
+If you discover a bug or have an idea for a feature, please open an [Issue on GitHub](https://github.com/MSN-2007/Lab_Management/issues) with:
 * A clear description of the bug or requested feature.
 * Steps to reproduce (for bugs).
 * Relevant logs or screenshots.
+
+Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -2,6 +2,12 @@
 
 All notable changes for the **Home Lab Edition** are documented in this file.
 
+## 2026-12-29 — Documentation Sync (`homelab`)
+- Added [`AGENTS.md`](AGENTS.md) alongside [`agent.md`](agent.md).
+- Updated [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`agent.md`](agent.md):
+  - Updated repository URL from `Lab_Management-.git` to `Lab_Management.git`.
+  - Documented the three-branch layout (`main`, `homelab`, `PBL`) and linked `agent.md`, `AGENTS.md`, and `log.md`.
+
 ## 2026-12-29 — Home Lab Edition (Auth-Free, Admin-Only)
 - **Removed authentication flow**:
   - Deleted `templates/login.html` and `templates/register.html`.
