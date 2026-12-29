@@ -1,6 +1,6 @@
 -- ==============================================================================
--- RoboLab: DBMS Lab Review SQL Query Bank
--- This file contains all the explicit SQL queries required for academic reviews:
+-- RoboLab: Analytics & Reporting SQL Query Bank
+-- This file contains explicit SQL queries demonstrating:
 -- 1. DDL & Constraints
 -- 2. DML (Insert, Update, Delete)
 -- 3. Complex JOINs (3-way and 4-way)

@@ -1,15 +1,15 @@
 {% extends "layout.html" %}
 
-{% block title %}DBMS SQL Reports - RoboLab{% endblock %}
-{% block page_title %}DBMS Viva &amp; SQL Query Reports Explorer{% endblock %}
+{% block title %}SQL Reports - RoboLab{% endblock %}
+{% block page_title %}SQL Query Reports Explorer{% endblock %}
 
 {% block content %}
-<!-- Catalog of Academic Review Queries -->
+<!-- Catalog of SQL Report Queries -->
 <div class="card-section">
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i>
-            <span>Select DBMS Review Query to Execute</span>
+            <span>Select SQL Report Query to Execute</span>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
         </span>
     </div>
 
-    <!-- SQL Code Display Box for Viva Reviews -->
+    <!-- SQL Code Display Box -->
     <div class="sql-box">
         <span class="sql-badge">Executed SQL Statement</span>
         <pre><code>{{ report_info.sql.strip() }}</code></pre>

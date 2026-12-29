@@ -19,7 +19,7 @@ INSERT INTO USERS (user_id, role_id, full_name, email, roll_number, phone, depar
 (2, 2, 'Vikram Verma', 'tech.vikram@robolab.edu', 'TECH002', '+91 9876543211', 'Robotics & Automation'),
 (3, 3, 'Dr. Ananya Iyer', 'faculty.ananya@robolab.edu', 'FAC003', '+91 9876543212', 'Electronics & Mechatronics'),
 (4, 3, 'Prof. Arvind Menon', 'faculty.arvind@robolab.edu', 'FAC004', '+91 9876543213', 'Computer Science & AI'),
-(5, 4, 'Sufiyan Khan', 'sufiyan.k@student.robolab.edu', 'RA21110030101', '+91 9876543220', 'Robotics Engineering'),
+(5, 4, 'Aarav Mehta', 'aarav.m@student.robolab.edu', 'RA21110030101', '+91 9876543220', 'Robotics Engineering'),
 (6, 4, 'Pooja Nair', 'pooja.n@student.robolab.edu', 'RA21110030102', '+91 9876543221', 'Robotics Engineering'),
 (7, 4, 'Rahul Sundaram', 'rahul.s@student.robolab.edu', 'RA21110030103', '+91 9876543222', 'Mechatronics'),
 (8, 4, 'Sneha Patel', 'sneha.p@student.robolab.edu', 'RA21110030104', '+91 9876543223', 'AI & Data Science');

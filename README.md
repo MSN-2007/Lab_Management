@@ -6,32 +6,7 @@
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-success.svg)](https://www.python.org/)
 [![Database: MySQL | SQLite](https://img.shields.io/badge/Database-MySQL%20%7C%20SQLite3-orange.svg)](database/)
 
-A full-lifecycle laboratory management system designed for university robotics facilities. Built with **Python Flask** and **raw parameterized SQL** (no ORM) for a DBMS Project-Based Learning (PBL) curriculum. Fully cross-platform compatible with **Linux**, **macOS**, and **Windows**. Runs out of the box with zero configuration using auto-fallback SQLite, or with production MySQL 8.x.
-
----
-
-## 📑 Reviews & Deliverables
-
-| Document | Description |
-|---|---|
-| 📘 [Project Report (PDF)](25WU0101077_MohdSufiyanNaveed_DBMS_PBL_Report.pdf) | Complete project documentation, ER diagram, and schema design |
-| 📊 [Review 1 Presentation](DBMS_PBL_Presentation_1.pdf) | Problem statement & requirement analysis |
-| 📊 [Review 2 Presentation](ROBO_LAB_PBL_Presentation_2.pptx) | ER diagram, normalization & schema design |
-| 📊 [Review 3 Presentation](ROBO_LAB_PBL_Presentation_3.pptx) | Implementation, queries & results |
-| 🎥 [Video Presentation (OneDrive)](https://woxsenschoolofbusiness-my.sharepoint.com/:v:/g/personal/sufiyan_mohd_2029_woxsen_edu_in/IQD2uzBvdBqGR6LOyaL-c71wAfuH4pgbqvCkFLit8CMvlRY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=LTtRsz) | Full project demonstration & walkthrough recording ([Local Copy](demonstration/demonstration.mp4)) |
-
----
-
-## 🎥 Demonstration Video
-
-[![Watch Video Presentation](https://img.shields.io/badge/▶%20Watch%20Online%20Stream-OneDrive%20%2F%20SharePoint-0078D4?style=for-the-badge&logo=microsoftonedrive&logoColor=white)](https://woxsenschoolofbusiness-my.sharepoint.com/:v:/g/personal/sufiyan_mohd_2029_woxsen_edu_in/IQD2uzBvdBqGR6LOyaL-c71wAfuH4pgbqvCkFLit8CMvlRY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=LTtRsz)
-
-<video src="demonstration/demonstration.mp4" controls width="100%" poster="mermaid-diagram.png">
-  Your browser does not support the video tag. <a href="demonstration/demonstration.mp4">Click here to view or download demonstration video</a>.
-</video>
-
-> 🌐 **Online Presentation Stream**: [Watch on OneDrive / SharePoint](https://woxsenschoolofbusiness-my.sharepoint.com/:v:/g/personal/sufiyan_mohd_2029_woxsen_edu_in/IQD2uzBvdBqGR6LOyaL-c71wAfuH4pgbqvCkFLit8CMvlRY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=LTtRsz)  
-> 📹 **Local Video File**: Available offline in [`demonstration/demonstration.mp4`](demonstration/demonstration.mp4).
+A full-lifecycle laboratory management system designed for university and research robotics facilities. Built with **Python Flask** and **raw parameterized SQL** (no ORM). Fully cross-platform compatible with **Linux**, **macOS**, and **Windows**. Runs out of the box with zero configuration using auto-fallback SQLite, or with production MySQL 8.x.
 
 ---
 
@@ -43,7 +18,7 @@ A full-lifecycle laboratory management system designed for university robotics f
 - **Faculty Priority**: Equipment booking queues prioritize faculty requests at the top above student submissions.
 - **Return Verification**: Only Admin & Lab Technicians can process component returns, logging conditions (`Good`, `Damaged`, `Burnt`, `Lost`) to safely update inventory.
 - **Maintenance & Calibrations**: Automated maintenance triggers on critical faults, vendor repair logging, and color-coded calibration compliance schedules.
-- **SQL Query Explorer**: Pre-configured complex queries (JOINs, aggregations, subqueries) for live evaluation and viva review.
+- **SQL Query Explorer**: Pre-configured complex queries (JOINs, aggregations, subqueries) for interactive analytics and reporting.
 
 ---
 
@@ -157,18 +132,16 @@ Visit **`http://127.0.0.1:5000`** in your browser.
 ## 📁 Project Structure
 
 ```
-SQL_PBL/
+Lab_Management-/
 ├── app.py              # Cross-platform Flask app routes, views & authorization
 ├── db.py               # Database connector & execution layer (MySQL + SQLite)
 ├── config.py           # Cross-platform configuration & environment parser
 ├── requirements.txt    # Application dependencies
 ├── mermaid-diagram.png # High-resolution ER diagram
-├── demonstration/      # Dedicated directory for video walkthrough files (.mp4)
-│   └── README.md       # Video format & upload instructions
 ├── database/
 │   ├── schema.sql      # DDL table creation, views & trigger definitions
 │   ├── seed.sql        # Realistic demonstration dataset
-│   ├── queries.sql     # Pre-written review & viva queries
+│   ├── queries.sql     # Pre-written analytics & reporting queries
 │   └── robolab.db      # Pre-seeded SQLite database
 ├── static/             # Dark theme stylesheets, offline FontAwesome, scripts
 └── templates/          # Jinja2 templates (dashboard, bookings, cart, inventory)

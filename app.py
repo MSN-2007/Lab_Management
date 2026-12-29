@@ -1384,7 +1384,7 @@ def vendors_list():
     return render_template('vendors.html', vendors=vendors)
 
 # ------------------------------------------------------------------------------
-# 9. INTERACTIVE DBMS SQL REPORTS PLAYGROUND (Viva Ready)
+# 9. INTERACTIVE SQL REPORTS EXPLORER
 # ------------------------------------------------------------------------------
 REPORT_QUERIES = {
     'available_equipment': {
